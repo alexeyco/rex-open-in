@@ -1,6 +1,6 @@
 # rex-open-in
 
-A macOS Rex plugin that opens the focused terminal's current directory in an editor selected from Rex's picker.
+A [Rex](https://www.superlogical.com/rex) plugin that opens the focused terminal's current directory in an editor selected from Rex's picker.
 
 ## Editors
 
@@ -45,14 +45,7 @@ Press `cmd+shift+o` in a terminal to choose an editor. To invoke the shortcut
 again after launching a GUI editor, focus Rex first. The plugin requires a Rex
 client that supports `rex.ui.pick`.
 
-## Development
-
-Run the syntax check and tests in Lua 5.1 from the repository root:
-
-```sh
-make check
-make test
-```
+## Documentation
 
 See the [behavior specifications](docs/spec/README.md), [design](docs/design.md),
 [constraints](docs/constraints.md), and [glossary](docs/glossary.md).

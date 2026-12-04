@@ -15,6 +15,9 @@ make check
 make test
 ```
 
+In the pull request's Verification section, mark each check only if it passed.
+If a check fails, leave it unchecked and report the result.
+
 ## Commits and branches
 
 - Write commit subjects as one-line English sentences in the first person and past tense, such as `Added the editor picker` or `Fixed editor detection`. Do not add a `type(scope):` prefix or a period at the end.

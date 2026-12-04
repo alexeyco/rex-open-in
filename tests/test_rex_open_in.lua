@@ -2,7 +2,7 @@ local function equal(actual, expected, message)
   assert(actual == expected, (message or "values differ") .. ": expected " .. tostring(expected) .. ", got " .. tostring(actual))
 end
 
-local function setup(options)
+local function setup(options, plugin_options)
   local calls = {
     probes = {},
     starts = {},
@@ -62,7 +62,7 @@ local function setup(options)
   }
 
   _G.rex = rex
-  dofile("lua/rex_open_in.lua").setup()
+  dofile("lua/rex_open_in.lua").setup(plugin_options)
 
   local function run()
     local original_open = io.open
@@ -79,6 +79,12 @@ local function setup(options)
   end
 
   return calls, run
+end
+
+local function test_overrides_key_binding()
+  local calls = setup({ available = {} }, { key = "cmd+shift+p" })
+  equal(calls.binding.key, "cmd+shift+p", "configured key binding")
+  equal(calls.binding.action, "rex_open_in", "configured bound action")
 end
 
 local function item_ids(items)
@@ -181,6 +187,7 @@ local function test_reports_when_no_editor_is_available()
 end
 
 test_filters_available_editors_and_opens_terminal_editor()
+test_overrides_key_binding()
 test_finds_helix_outside_the_rex_server_path()
 test_opens_gui_editor_as_a_detached_process()
 test_detects_and_opens_a_gui_app_bundle_without_its_cli()

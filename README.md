@@ -6,21 +6,22 @@ A [Rex](https://www.superlogical.com/rex) plugin that opens the focused terminal
 
 The picker is rebuilt each time it opens and lists editors that are available on the machine:
 
-- Android Studio
-- Cursor
-- Helix
-- IntelliJ IDEA
-- Neovim
-- PyCharm
-- Vim
-- Visual Studio Code
-- WebStorm
-- Windsurf
-- Zed
-
-The plugin checks editor commands with `--version` in Rex's `PATH` and common macOS tool directories. For GUI editors, it also checks `/Applications` and `~/Applications` for the app bundle when the command is unavailable. GUI editors launch as separate processes. Helix, Neovim, and Vim open in a new focused Rex window at the focused terminal's directory.
+- [Android Studio](https://developer.android.com/studio)
+- [Cursor](https://cursor.com)
+- [Helix](https://helix-editor.com)
+- [IntelliJ IDEA](https://www.jetbrains.com/idea/)
+- [Neovim](https://neovim.io)
+- [PyCharm](https://www.jetbrains.com/pycharm/)
+- [Vim](https://www.vim.org)
+- [Visual Studio Code](https://code.visualstudio.com)
+- [WebStorm](https://www.jetbrains.com/webstorm/)
+- [Windsurf](https://windsurf.com/editor)
+- [Zed](https://zed.dev)
 
 ## Setup
+
+Rex's plugin ecosystem is still young, so the recommended installation method
+may change.
 
 Install [Amber](https://github.com/rawnly/amber) using its installation
 instructions. Then load Amber and declare this plugin in your Rex configuration
@@ -33,7 +34,11 @@ local amber = dofile(os.getenv("HOME") .. "/.local/share/rex/amber/amber.lua")
 
 amber.setup({
   plugins = {
-    { "alexeyco/rex-open-in", main = "rex_open_in" },
+    {
+      "alexeyco/rex-open-in",
+      main = "rex_open_in",
+      opts = { key = "cmd+shift+p" }, -- Default: "cmd+shift+o"
+    },
   },
 })
 ```
@@ -41,9 +46,9 @@ amber.setup({
 Reload the configuration with `rex config reload`, then run `amber install` to
 install the plugin. Amber records the installed revision in its lockfile. Run
 `amber update alexeyco/rex-open-in` to update the plugin.
-Press `cmd+shift+o` in a terminal to choose an editor. To invoke the shortcut
-again after launching a GUI editor, focus Rex first. The plugin requires a Rex
-client that supports `rex.ui.pick`.
+This example binds the picker to `cmd+shift+p`; omit `opts.key` to use the
+default. To invoke the shortcut again after launching a GUI editor, focus Rex
+first. The plugin requires a Rex client that supports `rex.ui.pick`.
 
 ## Documentation
 

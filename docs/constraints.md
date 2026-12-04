@@ -9,7 +9,8 @@
 
 ## Interaction
 
-- The action key binding is `cmd+shift+o`.
+- The action key binding defaults to `cmd+shift+o` and can be overridden with
+  the plugin's `key` option.
 - The action requires a focused Rex terminal whose foreground process exposes
   a working directory.
 - GUI editors launch as detached processes.

@@ -207,14 +207,16 @@ end
 
 local M = {}
 
-function M.setup()
+function M.setup(opts)
+  local key = (opts and opts.key) or "cmd+shift+o"
+
   rex.action({
     name = "rex_open_in",
     title = "Open current directory in editor",
     description = "Choose an installed editor for the focused terminal's directory",
     run = run,
   })
-  rex.bind("cmd+shift+o", "rex_open_in")
+  rex.bind(key, "rex_open_in")
 end
 
 return M

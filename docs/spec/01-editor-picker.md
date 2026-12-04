@@ -7,6 +7,16 @@ editor.
 
 ## Requirements
 
+### Scenario: Use the default key binding
+
+- WHEN no key option is configured
+- THEN the action is bound to `cmd+shift+o`
+
+### Scenario: Override the key binding
+
+- WHEN the plugin is configured with a `key` option
+- THEN the action is bound to that key
+
 ### Scenario: Show available editors
 
 - WHEN the user invokes the `Open current directory in editor` action from a

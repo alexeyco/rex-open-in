@@ -4,15 +4,15 @@ Contributions are welcome. Keep changes focused and describe the behavior they a
 
 ## Setup
 
-Install Lua 5.1 and make sure `lua` and `luac` are available on your `PATH`. The project currently uses only the Lua standard library.
+Install Docker. The project currently uses only the Lua standard library.
 
 ## Checks
 
-Run these commands from the repository root before opening a pull request:
+Run both checks from the repository root before opening a pull request:
 
 ```sh
-luac -p lua/rex_open_in.lua tests/test_rex_open_in.lua
-lua tests/test_rex_open_in.lua
+make check
+make test
 ```
 
 ## Commits and branches

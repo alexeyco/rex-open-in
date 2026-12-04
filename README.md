@@ -47,11 +47,11 @@ client that supports `rex.ui.pick`.
 
 ## Development
 
-Install Lua 5.1. Run the syntax check and tests from the repository root:
+Run the syntax check and tests in Lua 5.1 from the repository root:
 
 ```sh
-luac -p lua/rex_open_in.lua tests/test_rex_open_in.lua
-lua tests/test_rex_open_in.lua
+make check
+make test
 ```
 
 See the [behavior specifications](docs/spec/README.md), [design](docs/design.md),

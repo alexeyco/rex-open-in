@@ -1,10 +1,8 @@
 ## Summary
 
-<!-- What changed and why? -->
+Describe the change and its motivation.
 
 ## Verification
 
-<!-- Commands run and relevant output. -->
 
-- [ ] `make check`
-- [ ] `make test`
+Include relevant output and explain any checks that were not run.
